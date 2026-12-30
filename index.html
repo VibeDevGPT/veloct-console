@@ -22,7 +22,7 @@
         <div>
           <p class="eyebrow">BROWSER-POWERED ENGINE ROOM</p>
           <h1>Your engine.<br><em>Your games.</em></h1>
-          <p class="intro">Run VeloCT WASM in this tab, follow your live Lichess games, and see the search behind every move.</p>
+          <p class="intro">Run VeloCT WASM in this tab, follow your live Lichess games, and watch clock-aware search telemetry update as it thinks.</p>
         </div>
         <div class="engine-badge">
           <span class="pulse"></span>
@@ -33,24 +33,16 @@
       <section class="control-panel panel">
         <div class="panel-heading">
           <div><p class="eyebrow">01 / CONNECTION</p><h2>Link your bot</h2></div>
-          <span class="privacy-note">Token stays in this tab</span>
+          <span class="privacy-note">Optional local storage</span>
         </div>
         <form id="connectForm" class="connect-form">
           <label class="token-field">
             <span>Lichess API token</span>
             <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a bot:play token" required>
-          </label>
-          <label class="depth-field">
-            <span>Search depth</span>
-            <select id="depthInput">
-              <option value="8">8 plies</option>
-              <option value="10">10 plies</option>
-              <option value="12" selected>12 plies</option>
-              <option value="14">14 plies</option>
-              <option value="16">16 plies</option>
-            </select>
+            <span class="remember-label"><input id="rememberToken" type="checkbox" checked> Remember on this device</span>
           </label>
           <button id="connectButton" class="button primary" type="submit">Connect</button>
+          <button id="testButton" class="button ghost" type="button" disabled>Test bot</button>
           <button id="runButton" class="button secondary" type="button" disabled>Start bot</button>
           <button id="disconnectButton" class="button ghost" type="button" hidden>Disconnect</button>
         </form>
@@ -58,7 +50,7 @@
           <label class="switch-label"><input id="autoAccept" type="checkbox" checked><span class="switch"></span>Accept incoming challenges</label>
           <p id="message" role="status">Connect with a Lichess bot account token to begin.</p>
         </div>
-        <p class="warning">This browser tab must stay open for the bot to play. Use a dedicated bot token; it is held in memory only and cleared when you disconnect or close the tab.</p>
+        <p class="warning">The bot runs only while this tab is open. If remembered, your token is stored in this browser’s local storage; anyone using this browser profile can access it. Disconnect clears it from memory; uncheck “Remember” to erase the saved copy.</p>
       </section>
 
       <section class="games-section">
@@ -68,6 +60,47 @@
         </div>
         <div id="games" class="games-grid">
           <div class="empty-state"><span class="empty-icon">♞</span><strong>No games in view</strong><span>Connect and start the bot to stream current games.</span></div>
+        </div>
+      </section>
+
+      <section class="analysis-section panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / STUDY BOARD</p><h2>Analysis board</h2></div>
+          <span class="activity-label">Independent local search</span>
+        </div>
+        <form id="analysisForm" class="analysis-form">
+          <label>Position (FEN or startpos)<input id="analysisFen" value="startpos" autocomplete="off" spellcheck="false"></label>
+          <label>Moves (UCI, space-separated)<input id="analysisMoves" autocomplete="off" spellcheck="false" placeholder="e2e4 e7e5"></label>
+          <label>Search limit<select id="analysisLimit">
+            <option value="depth">Depth</option>
+            <option value="time">Time</option>
+          </select></label>
+          <label>Value<select id="analysisValue"></select></label>
+          <button class="button primary" type="submit">Analyze position</button>
+          <button id="stopAnalysis" class="button ghost" type="button" disabled>Stop analysis</button>
+        </form>
+        <div class="analysis-layout">
+          <div>
+            <div id="analysisBoard" class="chessboard analysis-board" aria-label="Interactive analysis chessboard"></div>
+            <div class="board-actions">
+              <button id="undoMove" class="button ghost" type="button">Undo move</button>
+              <button id="resetBoard" class="button ghost" type="button">Start position</button>
+              <label>Promotion<select id="promotionPiece"><option value="q">Queen</option><option value="r">Rook</option><option value="b">Bishop</option><option value="n">Knight</option></select></label>
+            </div>
+          </div>
+          <div class="analysis-results">
+            <p id="analysisStatus" role="status">Click a piece, then a destination square, or enter UCI moves.</p>
+            <div class="analysis-metrics">
+              <div class="metric"><span>Best move</span><strong id="analysisBest">—</strong></div>
+              <div class="metric"><span>Depth / sel</span><strong id="analysisDepth">—</strong></div>
+              <div class="metric"><span>Nodes / NPS</span><strong id="analysisNodes">—</strong></div>
+              <div class="metric"><span>Score</span><strong id="analysisScore">—</strong></div>
+              <div class="metric"><span>Static eval</span><strong id="analysisEval">—</strong></div>
+              <div class="metric"><span>Search time</span><strong id="analysisTime">—</strong></div>
+            </div>
+            <p id="analysisPv" class="analysis-pv">PV —</p>
+            <button id="playBestMove" class="button secondary" type="button" disabled>Play best move</button>
+          </div>
         </div>
       </section>
 

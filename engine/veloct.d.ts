@@ -1,16 +1,19 @@
 /* tslint:disable */
 /* eslint-disable */
 
-export function analyze(fen: string, moves: string, depth: number): string;
+export function analyze(fen: string, moves: string, limit_type: string, limit_value: number): string;
 
 export function engine_info(): string;
+
+export function position_fen(fen: string, moves: string): string;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
-    readonly analyze: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
+    readonly analyze: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
     readonly engine_info: () => [number, number];
+    readonly position_fen: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
