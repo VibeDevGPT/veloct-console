@@ -1,0 +1,15 @@
+{
+  "name": "veloct",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "veloct_bg.wasm",
+    "veloct.js",
+    "veloct.d.ts"
+  ],
+  "main": "veloct.js",
+  "types": "veloct.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

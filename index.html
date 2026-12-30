@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <title>VeloCT Console</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="VeloCT Console home">
+          <span class="brand-mark">V</span>
+          <span>VeloCT <span class="muted">/ console</span></span>
+        </a>
+        <span id="connectionStatus" class="status-pill offline"><span class="status-dot"></span>Disconnected</span>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">BROWSER-POWERED ENGINE ROOM</p>
+          <h1>Your engine.<br><em>Your games.</em></h1>
+          <p class="intro">Run VeloCT WASM in this tab, follow your live Lichess games, and see the search behind every move.</p>
+        </div>
+        <div class="engine-badge">
+          <span class="pulse"></span>
+          <div><small>ENGINE BUILD</small><strong id="engineInfo">Loading WASM…</strong></div>
+        </div>
+      </section>
+
+      <section class="control-panel panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">01 / CONNECTION</p><h2>Link your bot</h2></div>
+          <span class="privacy-note">Token stays in this tab</span>
+        </div>
+        <form id="connectForm" class="connect-form">
+          <label class="token-field">
+            <span>Lichess API token</span>
+            <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a bot:play token" required>
+          </label>
+          <label class="depth-field">
+            <span>Search depth</span>
+            <select id="depthInput">
+              <option value="8">8 plies</option>
+              <option value="10">10 plies</option>
+              <option value="12" selected>12 plies</option>
+              <option value="14">14 plies</option>
+              <option value="16">16 plies</option>
+            </select>
+          </label>
+          <button id="connectButton" class="button primary" type="submit">Connect</button>
+          <button id="runButton" class="button secondary" type="button" disabled>Start bot</button>
+          <button id="disconnectButton" class="button ghost" type="button" hidden>Disconnect</button>
+        </form>
+        <div class="control-footer">
+          <label class="switch-label"><input id="autoAccept" type="checkbox" checked><span class="switch"></span>Accept incoming challenges</label>
+          <p id="message" role="status">Connect with a Lichess bot account token to begin.</p>
+        </div>
+        <p class="warning">This browser tab must stay open for the bot to play. Use a dedicated bot token; it is held in memory only and cleared when you disconnect or close the tab.</p>
+      </section>
+
+      <section class="games-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / LIVE TELEMETRY</p><h2>Current games <span id="gameCount" class="count">0</span></h2></div>
+          <span id="activityLabel" class="activity-label">Waiting for connection</span>
+        </div>
+        <div id="games" class="games-grid">
+          <div class="empty-state"><span class="empty-icon">♞</span><strong>No games in view</strong><span>Connect and start the bot to stream current games.</span></div>
+        </div>
+      </section>
+
+      <footer>
+        <span>VeloCT is GPL-3.0 software. Engine search runs locally in a web worker.</span>
+        <a href="https://github.com/VibeDevGPT/VeloCT" target="_blank" rel="noreferrer">Source engine ↗</a>
+      </footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
